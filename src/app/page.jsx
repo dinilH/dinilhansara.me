@@ -4,6 +4,8 @@ import React, {useLayoutEffect, useRef, useState} from 'react';
 import Intro from '../components/Intro';
 import BounceCards from '../components/BounceCards';
 import SpotlightCard from '../components/SpotlightCard';
+import SiteNav from '../components/SiteNav';
+import Reveal from '../components/Reveal';
 
 
 const behance = 'https://www.behance.net/dinilhan';
@@ -50,9 +52,9 @@ function Highlights(){
     const edge = Math.abs(offset) === 1.5;
     return 'rotate(' + (edge ? Math.sign(offset)*7 : offset*-3) + 'deg) translate(' + offset*spread + 'px,' + (edge ? card*.105 : i===1 ? card*.04 : 0) + 'px)';
   });
-  return <section id="works" className="highlights"><audio ref={audio} preload="auto" src="/assets/hover.wav"/><h2>Portfolio Highlights</h2><div className="fan" ref={frame}>
+  return <Reveal id="works" className="highlights"><audio ref={audio} preload="auto" src="/assets/hover.wav"/><h2>Portfolio Highlights</h2><div className="fan" ref={frame}>
     {width>0 && <BounceCards images={highlights} containerWidth="100%" containerHeight={card*1.6} cardSize={card} transformStyles={positions} pushDistance={Math.min(45,width*.035)} hoverScale={1.02} bounciness={.45} animationDelay={.3} animationStagger={.03} borderWidth={0} borderColor="#ababab" radius={card*25/219} shadow={false} style={{'--bounce-cards-aspect-ratio':'217 / 286'}} onHoverChange={hover} onCardClick={i=>window.open(highlights[i].url,'_blank','noopener,noreferrer')}/>}
-  </div></section>;
+  </div></Reveal>;
 }
 
 function CardRail({title,items}){
@@ -71,23 +73,23 @@ function CardRail({title,items}){
     const el=track.current;
     el.scrollBy({left:direction*(el.children[1].offsetLeft-el.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
-  return <section className="column collection" id={title.toLowerCase()}>
+  return <Reveal className="column collection" id={title.toLowerCase()}>
     <div className="rail-heading"><h2>{title}</h2><div>{['Previous','Next'].map((label,i)=><button key={label} disabled={ends[i]} onClick={()=>move(i?1:-1)} aria-label={label+' '+title.toLowerCase()}><img src={'/assets/Frame'+(22-i)+'.svg'} alt=""/></button>)}</div></div>
     <div className="track" ref={track} onScroll={sync} tabIndex={0} aria-label={title}>{items.map(([name,img,url])=><SpotlightCard key={name} theme="light"><a href={url} {...external}><img className="cover" src={'/assets/Rectangle'+img+'.png'} alt=""/><img className="open-icon" src={'/assets/Group'+(img===18?19:18)+'.svg'} alt=""/><strong>{name}</strong></a></SpotlightCard>)}</div>
     {title==='Projects' && <a className="view-more" href={behance} {...external}>View more</a>}
-  </section>;
+  </Reveal>;
 }
 
 export default function Home(){
   const [year,setYear]=useState(null);
   React.useEffect(()=>setYear(new Date().getFullYear()),[]);
-  return <><Intro/><header id="home"><nav aria-label="Main navigation"><a className="home-link" href="#home">Home</a><a href="#about">About</a><a href="#works">Works</a><a href="#contact" aria-label="Contact Dinil"><img src="/assets/more.svg" width="20" height="20" alt=""/></a></nav></header>
-  <main><section className="column intro" id="about"><div className="hero"><img src="/assets/dinil.png" width="71" height="72" alt="Dinil Hansara"/><h1>I build experiences around products</h1></div>
+  return <><Intro/><SiteNav page="home"/>
+  <main><Reveal className="column intro" id="about"><div className="hero"><img src="/assets/dinil.png" width="71" height="72" alt="Dinil Hansara"/><h1>I build experiences around products</h1></div>
   <p>I'm <strong>Dinil Hansara</strong>, a UX Designer based in Sri Lanka, passionate about crafting digital experiences that look good, work seamlessly, and drive real business results.</p>
   <p>Currently an undergraduate at the University of Sri Jayewardenepura, with 3 years of freelance UI/UX design experience. Looking for UX Design, Product Design, or UI/UX Engineering Intern opportunities.</p>
-  <div className="social"><h3>Most of my works are on</h3><div>{[['Behance',behance],['Linkedin',linkedin]].map(([name,url])=><a key={name} href={url} {...external}>{name}<img src="/assets/arrow.svg" width="16" height="16" alt=""/></a>)}</div></div></section>
+  <div className="social"><h3>Most of my works are on</h3><div>{[['Behance',behance],['Linkedin',linkedin]].map(([name,url])=><a key={name} href={url} {...external}>{name}<img src="/assets/arrow.svg" width="16" height="16" alt=""/></a>)}</div></div></Reveal>
   <Highlights/><CardRail title="Achievements" items={awards}/><CardRail title="Projects" items={projects}/>
-  <section className="column contact" id="contact"><h2>Let’s build something meaningful.</h2><p>Open to UX Design, Product Design and UI/UX Engineering internships.</p><a href={linkedin} {...external}>Connect on LinkedIn ↗</a></section></main>
+  <Reveal className="column contact" id="contact"><h2>Let’s build something meaningful.</h2><p>Open to UX Design, Product Design and UI/UX Engineering internships.</p><a href={linkedin} {...external}>Connect on LinkedIn ↗</a></Reveal></main>
   <footer><img src="/assets/line.svg" alt=""/><small>Design crafted by Dinil Hansara ©{year}</small></footer></>;
 }
 

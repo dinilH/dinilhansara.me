@@ -8,9 +8,12 @@ export default function Intro(){
   const sound = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(()=>{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('dinil-intro-played')) return;
     const audio = sound.current;
-    const start = ()=>setVisible(true);
+    const start = ()=>{
+      sessionStorage.setItem('dinil-intro-played','true');
+      setVisible(true);
+    };
     if(audio.readyState >= 3) start();
     audio.addEventListener('canplay',start,{once:true});
     const timer = setTimeout(start,300);
