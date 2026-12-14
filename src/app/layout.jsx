@@ -1,4 +1,5 @@
 import '../portfolio.css';
+import Script from 'next/script';
 
 export const metadata = {
   metadataBase: new URL('https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site'),
@@ -23,5 +24,16 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}
+    <Script
+      id="google-tag-manager"
+      strategy="afterInteractive"
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-KZZ8VFPC"
+    />
+    <Script id="google-analytics-data-layer" strategy="afterInteractive">
+      {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+    </Script>
+  </body></html>;
 }
