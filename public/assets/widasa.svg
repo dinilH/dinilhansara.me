@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#493ca2"/>
+  <g fill="none" stroke="white" stroke-opacity=".15" stroke-width="42">
+    <circle cx="62" cy="22" r="142"/><circle cx="450" cy="490" r="142"/>
+  </g>
+  <text x="256" y="272" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="48" text-anchor="middle">Widasa</text>
+</svg>

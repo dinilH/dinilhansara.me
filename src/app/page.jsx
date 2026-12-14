@@ -12,19 +12,19 @@ const behance = 'https://www.behance.net/dinilhan';
 const linkedin = 'https://www.linkedin.com/in/dinilhansara';
 const highlights = [
   ['AlgoAce 2.0','AlgoAce20','I led the design and marketing campaign of AlgoAce 2.0 competitive programming initiative.','#3e7100','https://www.behance.net/gallery/253287899/AlgoAce-20','Group21'],
-  ['Artemia 1.0','Rectangle13','Led the team to become 1st Runner-Up at Artemia 1.0 Designathon.','#b200ca','https://lnkd.in/p/ghZunu6M','Group20'],
-  ['WayPoint','AlgoAce21','A delivery management system that streamlines delivery operations and tracking.','#9275ef','https://www.behance.net/gallery/258166845/Waypoint-Delivery-Management-System','Group22'],
-  ['Beyond The Interface','AlgoAce22','I started Beyond the Interface, a workshop series exploring ideas beyond traditional UX.','#bd1107','https://www.behance.net/gallery/257683183/Beyond-the-Interface-Design-Campaign','Group23'],
+  ['Artemia 1.0','Artemia2.0','Led the team to become 1st Runner-Up at Artemia 1.0 Designathon.','#b200ca','https://lnkd.in/p/ghZunu6M','Group20'],
+  ['WayPoint','Waypoint','A delivery management system that streamlines delivery operations and tracking.','#9275ef','https://www.behance.net/gallery/258166845/Waypoint-Delivery-Management-System','Group22'],
+  ['Beyond The Interface','Beyond%20the%20Interface','I started Beyond the Interface, a workshop series exploring ideas beyond traditional UX.','#bd1107','https://www.behance.net/gallery/257683183/Beyond-the-Interface-Design-Campaign','Group23'],
 ].map(([alt,image,description,color,url,icon])=>({alt,src:'/assets/'+image+'.png',description,color,url,icon:'/assets/'+icon+'.svg'}));
 const awards=[
-  ['Artemia 1.0 Designathon Runners-up',13,'https://lnkd.in/p/ghZunu6M'],
-  ['IX’25 Designathon Top 10',14,'https://lnkd.in/p/ghkfwKPr'],
-  ['WSO2 Innovate with Ballerina Most popular award',15,'https://lnkd.in/p/gn6UMyjA']
+  ['Artemia 1.0 Designathon Runners-up','Artemia2.0','https://lnkd.in/p/ghZunu6M'],
+  ['IX’25 Designathon Top 10','IX%2725','https://lnkd.in/p/ghkfwKPr'],
+  ['WSO2 Innovate with Ballerina Most popular award','Ballerina','https://lnkd.in/p/gn6UMyjA']
 ];
 const projects=[
-  ['Waypoint Delivery Management System',16,'https://www.figma.com/design/CEy83dqG3C0QnMooOHoacq/SparkX_Designathon?node-id=551-10724'],
-  ['Nexus Wheelchair App',17,'https://lnkd.in/p/ghkfwKPr'],
-  ['Helakuru Redesign',18,'https://www.behance.net/gallery/251976679/Helakuru-Heuristic-Evaluation']
+  ['Waypoint Delivery Management System','Waypoint2','https://www.figma.com/design/CEy83dqG3C0QnMooOHoacq/SparkX_Designathon?node-id=551-10724'],
+  ['Nexus Wheelchair App','Nexus','https://lnkd.in/p/ghkfwKPr'],
+  ['Helakuru Redesign','Helakuru','https://www.behance.net/gallery/251976679/Helakuru-Heuristic-Evaluation']
 ];
 const external = {target:'_blank', rel:'noopener noreferrer'};
 
@@ -75,7 +75,7 @@ function CardRail({title,items}){
   }
   return <Reveal className="column collection" id={title.toLowerCase()}>
     <div className="rail-heading"><h2>{title}</h2><div>{['Previous','Next'].map((label,i)=><button key={label} disabled={ends[i]} onClick={()=>move(i?1:-1)} aria-label={label+' '+title.toLowerCase()}><img src={'/assets/Frame'+(22-i)+'.svg'} alt=""/></button>)}</div></div>
-    <div className="track" ref={track} onScroll={sync} tabIndex={0} aria-label={title}>{items.map(([name,img,url])=><SpotlightCard key={name} theme="light"><a href={url} {...external}><img className="cover" src={'/assets/Rectangle'+img+'.png'} alt=""/><img className="open-icon" src={'/assets/Group'+(img===18?19:18)+'.svg'} alt=""/><strong>{name}</strong></a></SpotlightCard>)}</div>
+    <div className="track" ref={track} onScroll={sync} tabIndex={0} aria-label={title}>{items.map(([name,img,url])=><SpotlightCard key={name} theme="light"><a href={url} {...external}><img className="cover" src={'/assets/'+img+'.png'} alt=""/><img className="open-icon" src={'/assets/Group'+(img==='Helakuru'?19:18)+'.svg'} alt=""/><strong>{name}</strong></a></SpotlightCard>)}</div>
     {title==='Projects' && <a className="view-more" href={behance} {...external}>View more</a>}
   </Reveal>;
 }
@@ -84,7 +84,7 @@ export default function Home(){
   const [year,setYear]=useState(null);
   React.useEffect(()=>setYear(new Date().getFullYear()),[]);
   return <><Intro/><SiteNav page="home"/>
-  <main><Reveal className="column intro" id="about"><div className="hero"><img src="/assets/dinil.png" width="71" height="72" alt="Dinil Hansara"/><h1>I build experiences around products</h1></div>
+  <main><Reveal className="column intro" id="about"><div className="hero"><img src="/assets/dinil%20pic.png" width="71" height="72" alt="Dinil Hansara"/><h1>I build experiences around products</h1></div>
   <p>I'm <strong>Dinil Hansara</strong>, a UX Designer based in Sri Lanka, passionate about crafting digital experiences that look good, work seamlessly, and drive real business results.</p>
   <p>Currently an undergraduate at the University of Sri Jayewardenepura, with 3 years of freelance UI/UX design experience. Looking for UX Design, Product Design, or UI/UX Engineering Intern opportunities.</p>
   <div className="social"><h3>Most of my works are on</h3><div>{[['Behance',behance],['Linkedin',linkedin]].map(([name,url])=><a key={name} href={url} {...external}>{name}<img src="/assets/arrow.svg" width="16" height="16" alt=""/></a>)}</div></div></Reveal>

@@ -3,7 +3,7 @@ import Script from 'next/script';
 
 export const metadata = {
   metadataBase: new URL('https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site'),
-  icons: { icon: '/assets/dinil.png' },
+  icons: { icon: '/assets/dinil%20pic.png' },
   title: {default: 'Dinil Hansara-UX Designer', template: '%s | Dinil Hansara-UX Designer'},
   description: 'Portfolio of Dinil Hansara, a UX designer based in Sri Lanka. Explore product design, UX work and development projects.',
   applicationName: 'Dinil Hansara Portfolio',
@@ -17,9 +17,9 @@ export const metadata = {
     title: 'Dinil Hansara-UX Designer',
     description: 'Product design, UX and development work by Dinil Hansara.',
     url: '/',
-    images: [{url: '/assets/dinil.png',width: 71,height: 72,alt: 'Dinil Hansara'}]
+    images: [{url: '/assets/dinil%20pic.png',width: 71,height: 72,alt: 'Dinil Hansara'}]
   },
-  twitter: {card: 'summary',title: 'Dinil Hansara-UX Designer',description: 'UX design and development projects by Dinil Hansara.',images: ['/assets/dinil.png']},
+  twitter: {card: 'summary',title: 'Dinil Hansara-UX Designer',description: 'UX design and development projects by Dinil Hansara.',images: ['/assets/dinil%20pic.png']},
   alternates: {canonical: '/'}
 };
 

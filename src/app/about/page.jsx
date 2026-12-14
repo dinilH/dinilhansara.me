@@ -15,7 +15,7 @@ export default function About(){
     <SiteNav page="about"/>
     <main className="about-page">
       <Reveal className="about-page__intro">
-        <img src="/assets/dinil.png" width="96" height="96" alt="Dinil Hansara"/>
+        <img src="/assets/dinil%20pic.png" width="96" height="96" alt="Dinil Hansara"/>
         <div><h1>About Dinil</h1><p>UX designer based in Sri Lanka</p></div>
       </Reveal>
       <Reveal className="about-page__body">

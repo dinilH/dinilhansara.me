@@ -17,7 +17,7 @@ uniform float uStretch;
 uniform float uShift;
 out vec2 vUv;
 out float vFront;
-out float vItem;
+flat out float vItem;
 
 vec3 rotate(vec4 q, vec3 v) {
   vec3 t = 2.0 * cross(q.xyz, v);
@@ -48,7 +48,7 @@ void main() {
 
 const FRAGMENT = `#version 300 es
 precision highp float;
-uniform sampler2D uAtlas;
+uniform highp sampler2D uAtlas;
 uniform float uCells;
 uniform float uInset;
 uniform float uRoundness;
@@ -59,7 +59,7 @@ uniform vec3 uPlaceholder;
 uniform vec3 uTone;
 in vec2 vUv;
 in float vFront;
-in float vItem;
+flat in float vItem;
 out vec4 outColor;
 
 void main() {
@@ -398,7 +398,9 @@ const InfiniteMenu = ({
           ctx.beginPath();
           ctx.rect(x, y, size, size);
           ctx.clip();
-          ctx.drawImage(image, x + (size - width) / 2, y + (size - height) / 2, width, height);
+          const anchorY = item?.imagePosition === 'bottom' ? 1 : 0.5;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(image, x + (size - width) / 2, y + (size - height) * anchorY, width, height);
           ctx.restore();
           atlas.dirty = true;
           done();
@@ -650,7 +652,9 @@ const InfiniteMenu = ({
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST);
+      // Composite in stable tile order so overlapping curved edges cannot fight for depth.
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.DITHER);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(program);
