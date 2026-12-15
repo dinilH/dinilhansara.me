@@ -32,7 +32,7 @@ export default function BounceCards({
   cardSize = 200,
   spread = 85,
   rotation = 10,
-  arc = 0,
+  arc = 10,
   animationDelay = 0.5,
   animationStagger = 0.06,
   bounciness = 0.6,
