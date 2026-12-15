@@ -20,9 +20,9 @@ export default function About(){
       </Reveal>
       <Reveal className="about-page__body">
         <h3>Good UX isn't decoration. It's revenue.</h3><br/>
-        <p>I'm Dinil Hansara, a UI/UX designer and ICT undergraduate at the University of Sri Jayewardenepura. I design products that people can actually use, and that businesses can measure.</p>
+        <p>I'm Dinil Hansara, a UI/UX and product designer and front-end builder based in Colombo, Sri Lanka. I am an ICT undergraduate at the University of Sri Jayewardenepura, and I design products that people can actually use and businesses can measure.</p>
         <p>Every confusing screen has a cost: abandoned sign-ups, support tickets, churned users, rework for engineers. I start with how people think, decide and get stuck, using human-computer interaction principles and usability research. Then I turn that into clear flows and interfaces that lift conversion, cut support load and reduce rebuilds.</p>
-        <p> I don't stop at Figma. I build my designs into functional products.</p>
+        <p>I don't stop at Figma. I build my designs into functional products.</p>
         <div className="about-page__links"><a href="/works">Explore my work</a><a href="https://www.linkedin.com/in/dinilhansara" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
       </Reveal>
       <Reveal className="about-page__experience" id="experience">
@@ -38,6 +38,12 @@ export default function About(){
             <h3>Richmond Live</h3>
             <p>Live broadcast crew member and video editor, contributing to live production and post-production work.</p>
           </article>
+        </div>
+      </Reveal>
+      <Reveal className="about-page__recognition" id="recognition">
+        <h2>Recognition</h2>
+        <div className="about-page__articles">
+          <article><strong>Island 4th in Engineering Technology, 2022 A/L <small>Sri Lanka</small></strong><small>Ranked 4th island-wide in the Engineering Technology stream at the 2022 G.C.E. Advanced Level examination, one of Sri Lanka's toughest school examinations.</small></article>
         </div>
       </Reveal>
       <Reveal className="about-page__writings" id="writings">
