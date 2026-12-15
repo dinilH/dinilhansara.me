@@ -19,8 +19,10 @@ export default function About(){
         <div><h1>About Dinil</h1><p>UX designer based in Sri Lanka</p></div>
       </Reveal>
       <Reveal className="about-page__body">
-        <p>I build digital experiences around products. My work spans UX design, product design and UI/UX engineering, with a focus on interfaces that look good, work seamlessly and drive real business results.</p>
-        <p>I’m an undergraduate at the University of Sri Jayewardenepura with three years of freelance UI/UX design experience. I’m looking for UX Design, Product Design and UI/UX Engineering internship opportunities.</p>
+        <h3>Good UX isn't decoration. It's revenue.</h3><br/>
+        <p>I'm Dinil Hansara, a UI/UX designer and ICT undergraduate at the University of Sri Jayewardenepura. I design products that people can actually use, and that businesses can measure.</p>
+        <p>Every confusing screen has a cost: abandoned sign-ups, support tickets, churned users, rework for engineers. I start with how people think, decide and get stuck, using human-computer interaction principles and usability research. Then I turn that into clear flows and interfaces that lift conversion, cut support load and reduce rebuilds.</p>
+        <p> I don't stop at Figma. I build my designs into functional products.</p>
         <div className="about-page__links"><a href="/works">Explore my work</a><a href="https://www.linkedin.com/in/dinilhansara" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
       </Reveal>
       <Reveal className="about-page__experience" id="experience">
@@ -62,12 +64,12 @@ export default function About(){
           <article><h4>Psycho-Cybernetics</h4><p>Maxwell Maltz</p><span>Developing confidence, self-image and a constructive approach to creative challenges.</span></article>
         </div>
         <h3>Volunteering</h3>
-        <div className="about-page__volunteering">
-          <article><div><h4>Richmond Live</h4><span>2022 – Present</span></div><p>Live broadcast crew member and video editor.</p></article>
-          <article><div><h4>IEEE CS Chapter, University of Sri Jayewardenepura</h4><span>2023 – Present</span></div><p>Programming and design committee member for Beauty of Cloud 2.0, design committee member of the chapter, and Head of Design for AlgoAce 2.0.</p></article>
-          <article><div><h4>AIESEC in USJ</h4><span>2025 – 2026</span></div><p>iGT CXP team member and BD team member.</p></article>
-          <article><div><h4>Gavel Club, University of Sri Jayewardenepura</h4><span>2025 – Present</span></div><p>Webmaster.</p></article>
-          <article><div><h4>ICTS — Information Communication Technology Society</h4></div><p>CryptX Designathon committee member.</p></article>
+        <div className="about-page__articles about-page__volunteering">
+          <article><strong>Richmond Live <small>2022 – Present</small></strong><small>Live broadcast crew member and video editor.</small></article>
+          <article><strong>IEEE CS Chapter, University of Sri Jayewardenepura <small>2023 – Present</small></strong><small>Programming and design committee member for Beauty of Cloud 2.0, design committee member of the chapter, and Head of Design for AlgoAce 2.0.</small></article>
+          <article><strong>AIESEC in USJ <small>2025 – 2026</small></strong><small>iGT CXP team member and BD team member.</small></article>
+          <article><strong>Gavel Club, University of Sri Jayewardenepura <small>2025 – Present</small></strong><small>Webmaster.</small></article>
+          <article><strong>ICTS — Information Communication Technology Society</strong><small>CryptX Designathon committee member.</small></article>
         </div>
       </Reveal>
     </main>
