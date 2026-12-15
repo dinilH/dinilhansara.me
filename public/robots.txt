@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site/sitemap.xml
+Sitemap: https://www.dinilhansara.me/sitemap.xml

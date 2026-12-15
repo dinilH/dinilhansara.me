@@ -2,9 +2,9 @@
 
 Portfolio of Dinil Hansara, a UX designer based in Sri Lanka.
 
-- Home: https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site/
-- About: https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site/about
-- Works: https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site/works
+- Home: https://www.dinilhansara.me/
+- About: https://www.dinilhansara.me/about
+- Works: https://www.dinilhansara.me/works
 - Behance: https://www.behance.net/dinilhan
 - GitHub: https://github.com/dinilH
 - LinkedIn: https://www.linkedin.com/in/dinilhansara

@@ -2,8 +2,8 @@ import '../portfolio.css';
 import Script from 'next/script';
 
 export const metadata = {
-  metadataBase: new URL('https://dinil-hansara-portfolio-v2.focuseddecor256.chatgpt.site'),
-  icons: { icon: '/assets/dinil%20pic.png' },
+  metadataBase: new URL('https://www.dinilhansara.me'),
+  icons: { icon: { url: '/favicon.png', sizes: '144x144', type: 'image/png' } },
   title: {default: 'Dinil Hansara-UX Designer', template: '%s | Dinil Hansara-UX Designer'},
   description: 'Portfolio of Dinil Hansara, a UX designer based in Sri Lanka. Explore product design, UX work and development projects.',
   applicationName: 'Dinil Hansara Portfolio',
