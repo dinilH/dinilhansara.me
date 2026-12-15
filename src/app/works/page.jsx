@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 const featured = [
-  {title:'AlgoAce 2.0',description:'Design and marketing for a competitive programming initiative.',image:'/assets/AlgoAce20.png',link:'https://www.behance.net/gallery/253287899/AlgoAce-20'},
+  {title:'AlgoAce 2.0',description:'Led the design and marketing team for a competitive programming initiative.',image:'/assets/AlgoAce20.png',link:'https://www.behance.net/gallery/253287899/AlgoAce-20'},
   {title:'Waypoint Delivery Management System',description:'Delivery operations and tracking experience.',image:'/assets/Waypoint.png',link:'https://www.behance.net/gallery/258166845/Waypoint-Delivery-Management-System'},
   {title:'Beyond The Interface',description:'A workshop series exploring ideas beyond traditional UX.',image:'/assets/Beyond%20the%20Interface.png',link:'https://www.behance.net/gallery/257683183/Beyond-the-Interface-Design-Campaign'},
   {title:'Helakuru Redesign',description:'A heuristic evaluation of the Helakuru experience.',image:'/assets/Helakuru.png',link:'https://www.behance.net/gallery/251976679/Helakuru-Heuristic-Evaluation'}
@@ -20,20 +20,21 @@ const featured = [
 
 // Add an image filename to replace the default GitHub cover.
 const more = [
-  {title:'SkillConnect',description:'A student community for sharing skills and requesting help.',repository:'SkillConnect',image:'SkillConnect.png',year:2025,stack:['JavaScript','HTML','CSS']},
-  {title:'Gavel USJ',description:'The website of the Gavel Club at the University of Sri Jayewardenepura.',repository:'gavel-usj',image:'GavelUSJ.png',year:2025,stack:['TypeScript','CSS','JavaScript']},
-  {title:'Kids Invitation',description:'A digital invitation project.',repository:'kids-invitation',image:'Invite-v1.png',imagePosition:'bottom',year:2026,stack:['TypeScript','CSS']},
+  {title:'SkillConnect',description:'A student community for sharing skills and requesting help. Students can share their knowledge and learn from each other.',repository:'SkillConnect',image:'SkillConnect.png',year:2025,stack:['JavaScript','HTML','CSS']},
+  {title:'Gavel USJ',description:'The official website of the Gavel Club at the University of Sri Jayewardenepura.',repository:'gavel-usj',image:'GavelUSJ.png',year:2025,stack:['TypeScript','CSS','JavaScript']},
   {title:'WasteWise',description:'An AI driven waste management ecosystem for more efficient collection routes.',repository:'WasteWise',year:2026,stack:['JavaScript','Python','CSS']},
-  {title:'Widasa',description:'An e-learning platform.',repository:'widasa',year:2025,stack:['PHP','HTML']},
-  {title:'wibhage.lk',description:'An examination management system.',repository:'wibhage.lk',year:2025,stack:['PHP','Hack']},
+  {title:'Kids Invitation',description:'A digital invitation project.',repository:'kids-invitation',image:'Invite-v1.png',imagePosition:'bottom',year:2026,stack:['TypeScript','CSS']},
   {title:'SheCare',description:'A women’s health platform with AI powered insights and wellness tracking.',repository:'iwb25-138-binary-bots',image:'Ballerina.png',year:2025,stack:['TypeScript','Ballerina','CSS']},
-  {title:'Inventory System Thawalama',description:'An inventory management system for the Divisional Secretary Office of Thawalama.',repository:'InventorySystem-Thawalama',year:2026,stack:['TypeScript','CSS','JavaScript']}
+  {title:'Inventory System Thawalama',description:'An inventory management system for the Divisional Secretary Office of Thawalama.',repository:'InventorySystem-Thawalama',year:2026,stack:['TypeScript','CSS','JavaScript']},
+  {title:'Widasa',description:'An e-learning platform.',repository:'widasa',year:2025,stack:['PHP','HTML']},
+  {title:'wibhage.lk',description:'An examination management system built using php.',repository:'wibhage.lk',year:2025,stack:['PHP','Hack']},
+  
 ];
 
 const sphereItems = [
   ...featured,
-  {title:'Nexus Wheelchair App', description:'Wheelchair app design for IX’25.', image:'/assets/Nexus.png', link:'https://lnkd.in/p/ghkfwKPr'},
-  {title:'Artemia', description:'First runner-up at the Artemia designathon.', image:'/assets/Artemia2.0.png', link:'https://lnkd.in/p/ghZunu6M'},
+  {title:'Nexus Wheelchair App', description:'Nexus Wheelchair pairs a smart electric wheelchair with a companion app connected to a live volunteer network, plus a caretaker portal for family visibility.', image:'/assets/Nexus.png', link:'https://www.behance.net/gallery/254440321/Nexus-Wheelchair-UIUX-case-study'},
+  {title:'Artemia', description:'Our women\'s safety app design won first runner-up at the Artemia 1.0 designathon.', image:'/assets/Artemia2.0.png', link:'https://lnkd.in/p/ghZunu6M'},
   ...more.map(({title, description, image = "github-cover.svg", imagePosition, repository}) => ({
     title, description, imagePosition, image: '/assets/' + image, link: 'https://github.com/dinilH/' + repository
   }))
