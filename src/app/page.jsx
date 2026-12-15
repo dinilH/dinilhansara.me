@@ -45,7 +45,7 @@ function Highlights(){
     observer.observe(frame.current);
     return ()=>observer.disconnect();
   },[]);
-  const card = Math.min(217,width * .32);
+  const card = Math.min(250,width * .36);
   const spread = Math.min(130, Math.max(0,(width - card * 1.48)/(highlights.length - 1)));
   const positions = highlights.map((_,i)=>{
     const offset = i - (highlights.length - 1)/2;

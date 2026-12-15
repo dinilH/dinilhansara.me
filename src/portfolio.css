@@ -54,7 +54,7 @@ footer{margin:110px auto 0;width:min(482px,calc(100% - 32px));padding-bottom:26p
 @media(max-width:520px){.hero{margin-left:0;gap:15px}.hero img{width:57px;height:58px}h1{font-size:clamp(26px,7.3vw,37px);letter-spacing:-1px}h2{font-size:28px}.social{margin-top:32px}.highlights{margin-top:40px}.fan{margin-top:18px}.contact{margin-top:56px}footer{margin-top:72px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 .intro p{text-align:justify}.social{margin:32px 0 0}.fan{position:relative;padding-bottom:24px}.fan:after{content:"";position:absolute;bottom:0;left:7%;width:86%;height:24px;background:url('/assets/Ellipse3.svg') center/100% 100% no-repeat;pointer-events:none}
-.fan .bounce-cards__card{container-type:inline-size;text-align:left;padding:3px;color:white}.fan .bounce-cards__card img:not(.fan-icon){height:55%;border-radius:8%;object-position:top}.fan-copy{position:absolute;top:59%;inset-inline:6%;display:grid;gap:5cqw}.fan-copy b{font-size:7.2cqw}.fan-copy span{font-size:5.4cqw;line-height:1.12}.fan .bounce-cards__card img.fan-icon{position:absolute;right:6%;top:41%;width:15%;height:auto}
+.fan .bounce-cards__card{container-type:inline-size;text-align:left;padding:3px;color:white}.fan .bounce-cards__card img:not(.fan-icon){height:55%;border-radius:8%;object-position:top}.fan-copy{position:absolute;top:59%;inset-inline:6%;display:grid;gap:5cqw}.fan-copy b{font-size:7.2cqw}.fan-copy span{font-size:6.3cqw;font-weight:400;line-height:1.12}.fan .bounce-cards__card img.fan-icon{position:absolute;right:6%;top:41%;width:15%;height:auto}
 .collection{margin-top:48px}.rail-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.rail-heading div{display:flex;gap:18px}.rail-heading button{border:0;background:none;padding:3px}.rail-heading img{display:block;width:34px}.rail-heading button:disabled{opacity:.52}.collection .track{gap:38px;padding:0;scroll-padding:0}.collection .spotlight-card{flex:0 0 min(219px,73%);height:300px;padding:9px;border-radius:20px;background:#f4f4f4;box-shadow:none}.collection .spotlight-card a{display:block;position:relative;height:100%}.cover{width:100%;height:206px;object-fit:cover;border-radius:13px}.open-icon{position:absolute;width:21px;right:5px;top:5px}.collection strong{display:block;padding:14px 4px;font-size:16px;line-height:1.1}.view-more{background:#ebebf8;padding:10px 18px;border-radius:30px;font-weight:500}footer{margin-top:18px}
 .rail-heading button:first-child img{transform:rotate(180deg)}
 @font-face{font-family:Cereal;src:url('/assets/AirbnbCereal_W_Bk.otf') format('opentype');font-weight:400;font-display:swap}
@@ -85,7 +85,7 @@ nav .home-link:hover,.social a:hover,.view-more:hover{background-color:color-mix
   mask-image:linear-gradient(to bottom,transparent 15%,black 48%,transparent 85%);
   mask-size:100% 65%;
   mask-repeat:no-repeat;
-  animation:aurora-sweep 2s linear both;
+  animation:aurora-sweep 2.5s linear both;
 }
 @keyframes aurora-sweep{
   from{mask-position:center 286%}

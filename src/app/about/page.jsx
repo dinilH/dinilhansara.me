@@ -56,13 +56,6 @@ export default function About(){
       <Reveal className="about-page__spare-time" id="spare-time">
         <h2>What I do in my spare time?</h2>
         <p>I mostly invest that time in improving my skills while enjoying the process. Reading gives me new directions for creative work and soft skills, and volunteering lets me put those ideas into practice with other people.</p>
-        <h3>Reading books</h3>
-        <div className="about-page__books">
-          <article><h4>The Design of Everyday Things</h4><p>Don Norman</p><span>Thinking more carefully about how people understand and use everyday products.</span></article>
-          <article><h4>Hooked</h4><p>Nir Eyal</p><span>Understanding behavior patterns and designing engaging product experiences.</span></article>
-          <article><h4>Atomic Habits</h4><p>James Clear</p><span>Building consistent learning habits and improving through small steps.</span></article>
-          <article><h4>Psycho-Cybernetics</h4><p>Maxwell Maltz</p><span>Developing confidence, self-image and a constructive approach to creative challenges.</span></article>
-        </div>
         <h3>Volunteering</h3>
         <div className="about-page__articles about-page__volunteering">
           <article><strong>Richmond Live <small>2022 – Present</small></strong><small>Live broadcast crew member and video editor.</small></article>
@@ -70,6 +63,13 @@ export default function About(){
           <article><strong>AIESEC in USJ <small>2025 – 2026</small></strong><small>iGT CXP team member and BD team member.</small></article>
           <article><strong>Gavel Club, University of Sri Jayewardenepura <small>2025 – Present</small></strong><small>Webmaster.</small></article>
           <article><strong>ICTS — Information Communication Technology Society</strong><small>CryptX Designathon committee member.</small></article>
+        </div>
+        <h3>Reading books</h3>
+        <div className="about-page__books">
+          <article><h4>The Design of Everyday Things</h4><p>Don Norman</p><span>Thinking more carefully about how people understand and use everyday products.</span></article>
+          <article><h4>Hooked</h4><p>Nir Eyal</p><span>Understanding behavior patterns and designing engaging product experiences.</span></article>
+          <article><h4>Atomic Habits</h4><p>James Clear</p><span>Building consistent learning habits and improving through small steps.</span></article>
+          <article><h4>Psycho-Cybernetics</h4><p>Maxwell Maltz</p><span>Developing confidence, self-image and a constructive approach to creative challenges.</span></article>
         </div>
       </Reveal>
     </main>
