@@ -1,6 +1,5 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
-import {motion} from 'framer-motion';
 
 const entries = [
   {name:'Home',href:'/',id:'home'},
@@ -10,17 +9,23 @@ const entries = [
 
 export default function SiteNav({page='home'}){
   const [collapsed,setCollapsed] = useState(false);
-  const [hovered,setHovered] = useState(false);
   const [menuOpen,setMenuOpen] = useState(false);
   const headerRef=useRef(null);
 
   useEffect(()=>{
-    let previous = window.scrollY;
+    // Measure sustained movement from the last turning point, ignoring bounce.
+    let anchor = window.scrollY;
+    let compact = false;
     const update = ()=>{
-      const y=window.scrollY;
-      if(y<80 || y<previous-3) setCollapsed(false);
-      else if(y>previous+3) setCollapsed(true);
-      previous=y;
+      const limit = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, limit));
+      anchor = compact ? Math.max(anchor,y) : Math.min(anchor,y);
+      const next = compact ? y > 64 && anchor-y < 12 : y >= 80 && y-anchor >= 16;
+      if(next !== compact){
+        compact = next;
+        anchor = y;
+        setCollapsed(next);
+      }
     };
     update();
     window.addEventListener('scroll',update,{passive:true});
@@ -43,15 +48,15 @@ export default function SiteNav({page='home'}){
     };
   },[menuOpen]);
 
-  return <header ref={headerRef} className="site-header" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setHovered(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHovered(false);}}>
-    <motion.nav layout transition={{type:'spring',stiffness:340,damping:32}} aria-label="Main navigation" className={collapsed && !hovered && !menuOpen ? 'site-nav is-collapsed':'site-nav'}>
-      {entries.map(entry=><motion.a layout key={entry.id} href={entry.href} aria-current={page===entry.id?'page':undefined} className={page===entry.id?'home-link':undefined}>
+  return <header ref={headerRef} className="site-header">
+    <nav aria-label="Main navigation" className={collapsed && !menuOpen ? 'site-nav is-collapsed':'site-nav'}>
+      {entries.map(entry=><a key={entry.id} href={entry.href} aria-current={page===entry.id?'page':undefined} className={page===entry.id?'home-link':undefined}>
         {entry.name}
-      </motion.a>)}
+      </a>)}
       <button type="button" className="site-nav__more" aria-label="More options" aria-expanded={menuOpen} aria-controls="site-nav-submenu" onClick={()=>setMenuOpen(open=>!open)}>
         <img src="/assets/more.svg" width="20" height="20" alt=""/>
       </button>
-    </motion.nav>
+    </nav>
     {menuOpen && <div className="site-nav__submenu" id="site-nav-submenu"><a href="https://drive.google.com/uc?export=download&id=1p1vQtXbetRcUXb3HefBAcEWMsYxxfa5v" target="_blank" rel="noopener noreferrer">Download resume</a></div>}
   </header>;
 }
