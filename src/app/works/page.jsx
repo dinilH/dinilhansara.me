@@ -41,8 +41,8 @@ export default function Works(){
     <main className="works-page">
       <div className="works-heading"><h1>Selected works</h1><p>A collection of design and development projects.</p></div>
       <div className="works-menu"><InfiniteMenu items={sphereItems} count={20} tileSize={0.8} roundness={0.2} zoom={1.1} pullBack={1.5} stretch={0} inertia={0.55} autoplay={2.5} grayscale={false} dim={0.75} intro showInfo theme="light" accentColor="#120f17"/></div>
-      <Reveal className="works-list" id="projects"><h2>Other Projects</h2>
-        <div className="works-grid">{more.map(project=><article key={project.link ?? project.repository} className="work-card">
+      <Reveal className="works-list" id="projects" immediate><h2>Other Projects</h2>
+        <div className="works-grid">{more.map(project=><Reveal as="article" key={project.link ?? project.repository} className="work-card">
           <img src={`/assets/${project.image ?? "github-cover.svg"}`} style={{objectPosition:project.imagePosition}} alt="" loading="lazy"/>
           <div className="work-card__content">
             <div className="work-card__heading"><h3>{project.title}</h3>{project.year && <span>{project.year}</span>}</div>
@@ -50,7 +50,7 @@ export default function Works(){
             {project.stack && <div className="work-card__stack" aria-label="Tech stack">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div>}
             <a href={project.link ?? `https://github.com/dinilH/${project.repository}`} target="_blank" rel="noopener noreferrer">{project.linkLabel ?? (project.link ? 'View case study ↗' : 'View repository ↗')}</a>
           </div>
-        </article>)}</div>
+        </Reveal>)}</div>
       </Reveal>
     </main>
     <SiteFooter/>

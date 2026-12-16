@@ -7,6 +7,7 @@ import BounceCards from '../components/BounceCards';
 import SpotlightCard from '../components/SpotlightCard';
 import SiteNav from '../components/SiteNav';
 import Reveal from '../components/Reveal';
+import ScrollDepth from '../components/ScrollDepth';
 
 
 const behance = 'https://www.behance.net/dinilhan';
@@ -63,7 +64,9 @@ function CardRail({title,items}){
   const [ends,setEnds]=useState([true,false]);
   function sync(){
     const el=track.current;
-    setEnds([el.scrollLeft<1, el.scrollLeft+el.clientWidth>=el.scrollWidth-1]);
+    const atStart = el.scrollLeft < 1;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+    setEnds(previous => previous[0] === atStart && previous[1] === atEnd ? previous : [atStart, atEnd]);
   }
   useLayoutEffect(()=>{
     const observer=new ResizeObserver(sync);
@@ -83,11 +86,11 @@ function CardRail({title,items}){
 
 export default function Home(){
   return <><Intro/><SiteNav page="home"/>
-  <main><Reveal className="column intro" id="about"><div className="hero"><img src="/assets/dinil%20pic.png" width="71" height="72" alt="Dinil Hansara"/><h1>I build experiences around products</h1></div>
+<main><Reveal immediate className="column intro" id="about"><div className="hero"><img src="/assets/dinil%20pic.png" width="71" height="72" alt="Dinil Hansara"/><h1>I build experiences around products</h1></div>
   <p>I'm <strong>Dinil Hansara</strong>, a UI/UX and product designer and front-end designer based in Colombo, Sri Lanka. I design digital products that are clear, useful and grounded in real business outcomes.</p>
   <p>Currently an undergraduate at the University of Sri Jayewardenepura with freelance UI/UX design experience since 2023. Also I build what I design.I'm open to UI/UX design, product design and UI/UX engineering internships from January 2027.</p>
   <div className="social"><h3>Most of my works are on</h3><div>{[['Behance',behance],['Linkedin',linkedin]].map(([name,url])=><a key={name} href={url} {...external}>{name}<img src="/assets/arrow.svg" width="16" height="16" alt=""/></a>)}</div></div></Reveal>
-  <Highlights/><CardRail title="Achievements" items={awards}/><CardRail title="Projects" items={projects}/>
+  <ScrollDepth><Highlights/></ScrollDepth><CardRail title="Achievements" items={awards}/><CardRail title="Projects" items={projects}/>
   <Reveal className="column contact" id="contact"><h2>Let’s build something meaningful.</h2><p>Open to UX Design, Product Design and UI/UX Engineering internships.</p><a href={linkedin} {...external}>Connect on LinkedIn ↗</a></Reveal></main>
   <SiteFooter/></>;
 }
