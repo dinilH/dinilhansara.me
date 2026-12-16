@@ -1,6 +1,6 @@
 import SiteNav from '../../components/SiteNav';
 import Reveal from '../../components/Reveal';
-import FooterYear from '../../components/FooterYear';
+import SiteFooter from '../../components/SiteFooter';
 import './styles.css';
 
 export const metadata = {
@@ -20,8 +20,8 @@ export default function About(){
       </Reveal>
       <Reveal className="about-page__body">
         <h3>Good UX isn't decoration. It's revenue.</h3><br/>
-        <p>I'm Dinil Hansara, a UI/UX and product designer and front-end builder based in Colombo, Sri Lanka. I am an ICT undergraduate at the University of Sri Jayewardenepura, and I design products that people can actually use and businesses can measure.</p>
-        <p>Every confusing screen has a cost: abandoned sign-ups, support tickets, churned users, rework for engineers. I start with how people think, decide and get stuck, using human-computer interaction principles and usability research. Then I turn that into clear flows and interfaces that lift conversion, cut support load and reduce rebuilds.</p>
+        <p>I'm Dinil Hansara, a UI/UX and product designer and front-end designer. I design products that people can actually use and businesses can measure.</p>
+        <p>I design around how people think, make decisions and use products. Through human-computer interaction principles and usability research, I identify where users struggle and turn those insights into clear flows and intuitive interfaces.</p>
         <p>I don't stop at Figma. I build my designs into functional products.</p>
         <div className="about-page__links"><a href="/works">Explore my work</a><a href="https://www.linkedin.com/in/dinilhansara" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
       </Reveal>
@@ -43,7 +43,14 @@ export default function About(){
       <Reveal className="about-page__recognition" id="recognition">
         <h2>Recognition</h2>
         <div className="about-page__articles">
-          <article><strong>Island 4th in Engineering Technology, 2022 A/L <small>Sri Lanka</small></strong><small>Ranked 4th island-wide in the Engineering Technology stream at the 2022 G.C.E. Advanced Level examination, one of Sri Lanka's toughest school examinations.</small></article>
+          <div className="about-page__recognition-card">
+            <span className="about-page__article-icon" aria-hidden="true">★</span>
+            <div>
+              <strong>Island 4th in Engineering Technology, 2022 A/L</strong>
+              <small>Sri Lanka</small>
+              <small>Ranked 4th island-wide in the Engineering Technology stream at the 2022 G.C.E. Advanced Level examination, one of Sri Lanka's toughest school examinations.</small>
+            </div>
+          </div>
         </div>
       </Reveal>
       <Reveal className="about-page__writings" id="writings">
@@ -79,6 +86,6 @@ export default function About(){
         </div>
       </Reveal>
     </main>
-    <footer><img src="/assets/line.svg" alt=""/><small>Design crafted by Dinil Hansara ©<FooterYear/></small></footer>
+    <SiteFooter/>
   </>;
 }

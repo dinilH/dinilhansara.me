@@ -1,5 +1,6 @@
 import '../portfolio.css';
 import Script from 'next/script';
+import BackToTop from '../components/BackToTop';
 
 export const metadata = {
   metadataBase: new URL('https://www.dinilhansara.me'),
@@ -25,6 +26,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return <html lang="en"><body>{children}
+    <BackToTop/>
     <Script
       id="google-tag-manager"
       strategy="afterInteractive"

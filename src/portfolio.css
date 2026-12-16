@@ -61,6 +61,23 @@ footer{margin:110px auto 0;width:min(482px,calc(100% - 32px));padding-bottom:26p
 @font-face{font-family:Cereal;src:url('/assets/AirbnbCereal_W_Md.otf') format('opentype');font-weight:500 600;font-display:swap}
 @font-face{font-family:Cereal;src:url('/assets/AirbnbCereal_W_Bd.otf') format('opentype');font-weight:700 900;font-display:swap}
 :root{font-family:Cereal,Arial,sans-serif}
+.back-to-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:40;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.94);transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.back-to-top button{width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid #e3e2ed;border-radius:50%;background:#ebebf8;color:#535353;box-shadow:0 4px 12px #0000000d;transition:background .2s ease,transform .2s ease}
+.back-to-top button:hover{background:#dcdcf0;transform:translateY(-2px)}
+.back-to-top button:active{transform:scale(.94)}
+.back-to-top__tooltip{position:absolute;right:calc(100% + 10px);top:50%;padding:9px 13px;border:1px solid #e8e8ee;border-radius:12px;background:#f7f7f9;color:#535353;font-size:13px;white-space:nowrap;box-shadow:0 4px 12px #0000000d;opacity:0;transform:translate(4px,-50%);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.back-to-top button:is(:hover,:focus-visible)+.back-to-top__tooltip{opacity:1;transform:translate(0,-50%)}
+.collection .track{overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b8b5d3 #f4f4f7}
+.collection .track::-webkit-scrollbar{display:block;height:7px}
+.collection .track::-webkit-scrollbar-track{background:#f4f4f7;border-radius:999px}
+.collection .track::-webkit-scrollbar-thumb{background:#b8b5d3;border-radius:999px}
+.collection .track::-webkit-scrollbar-thumb:hover{background:#8b86b1}
+@media(prefers-reduced-motion:reduce){.back-to-top,.back-to-top button,.back-to-top__tooltip{transition:none}}
+.footer-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0 0 14px}
+.footer-socials a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px;border-radius:10px;font-size:13px}
+.footer-socials svg{flex:none}
+.footer-socials a:hover{background:#f0f0f4;color:#777;text-decoration:none}
 a:hover{text-decoration:none}
 nav a:hover,.contact a:hover{color:#666}
 .collection .track .spotlight-card{padding:0}

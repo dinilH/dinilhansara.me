@@ -23,9 +23,9 @@
 .about-page__volunteering article>div span{flex:none;font-size:12px;color:#666}
 .about-page__volunteering p{margin-top:8px;font-size:14px;line-height:1.45}
 @media(max-width:480px){.about-page__volunteering article>div{display:block}.about-page__volunteering article>div span{display:block;margin-top:5px}}
-.about-page__writings h2{margin-bottom:22px}
+.about-page__writings h2,.about-page__recognition h2{margin-bottom:22px}
 .about-page__articles{display:grid;gap:14px}
-.about-page__articles a{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid #e8e8e8;border-radius:18px;background:#f7f7f9}
+.about-page__articles a,.about-page__recognition-card{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid #e8e8e8;border-radius:18px;background:#f7f7f9}
 .about-page__articles a:hover{background:#ededf3}
 .about-page__article-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e9e9f3;color:#555480;font-size:25px}
 .about-page__articles strong{display:block;font-size:16px;line-height:1.25}

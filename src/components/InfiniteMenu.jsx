@@ -182,7 +182,7 @@ const InfiniteMenu = ({
   const [moving, setMoving] = useState(true);
   const [layout, setLayout] = useState('side');
   const settings = {
-    count: clamp(Math.round(count), 6, 400),
+    count: clamp(Math.round(count), 1, 400),
     tileSize: clamp(tileSize, 0.2, 1.2),
     roundness: clamp(roundness, 0, 1),
     zoom: clamp(zoom, 0.2, 4),
