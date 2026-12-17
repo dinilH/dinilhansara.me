@@ -57,6 +57,6 @@ export default function SiteNav({page='home'}){
         <img src="/assets/more.svg" width="20" height="20" alt=""/>
       </button>
     </nav>
-    {menuOpen && <div className="site-nav__submenu" id="site-nav-submenu"><a href="https://drive.google.com/uc?export=download&id=1p1vQtXbetRcUXb3HefBAcEWMsYxxfa5v" target="_blank" rel="noopener noreferrer">Download resume</a></div>}
+    {menuOpen && <div className="site-nav__submenu" id="site-nav-submenu"><a href="https://drive.google.com/uc?export=download&id=1jdRyG7Oza_RC8530_Z_WolThtk9DnFpm" target="_blank" rel="noopener noreferrer">Download resume</a></div>}
   </header>;
 }
