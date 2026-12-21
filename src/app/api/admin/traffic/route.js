@@ -18,5 +18,5 @@ export async function GET(request) {
     });
     if (error) throw error;
     return reply(data);
-  } catch {return reply({error:'Report unavailable. Confirm the Supabase migration and credentials.'},503);}
+  } catch {return reply({error:'Report unavailable. Check the server configuration and database functions.'},503);}
 }

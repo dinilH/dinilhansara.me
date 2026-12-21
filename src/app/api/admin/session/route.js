@@ -1,7 +1,9 @@
 import {authClient, configured, isAdmin, limited, readBody, reply, sameOrigin} from '../../../../lib/admin-server';
 
+const setupError = 'Admin environment configuration is incomplete. Check the server environment variables and restart or redeploy the application.';
+
 export async function GET() {
-  if (!configured()) return reply({error: 'Admin setup is incomplete. Configure Supabase and apply the database migration.'}, 503);
+  if (!configured()) return reply({error: setupError}, 503);
   try {
     return reply({authenticated: await isAdmin(await authClient())});
   } catch {
@@ -11,7 +13,7 @@ export async function GET() {
 
 export async function POST(request) {
   if (!sameOrigin(request)) return reply({error: 'Request origin rejected.'}, 403);
-  if (!configured()) return reply({error: 'Admin setup is incomplete.'}, 503);
+  if (!configured()) return reply({error: setupError}, 503);
   let body;
   try {body = await readBody(request);} catch {return reply({error: 'Invalid login request.'}, 400);}
   if (typeof body?.email !== 'string' || body.email.length > 254 ||
@@ -32,7 +34,7 @@ export async function POST(request) {
 
 export async function DELETE(request) {
   if (!sameOrigin(request)) return reply({error: 'Request origin rejected.'}, 403);
-  if (!configured()) return reply({error: 'Admin setup is incomplete.'}, 503);
+  if (!configured()) return reply({error: setupError}, 503);
   try {
     const {error} = await (await authClient()).auth.signOut({scope: 'local'});
     if (error) throw error;
