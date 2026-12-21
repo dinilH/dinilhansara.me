@@ -1,2 +1,2 @@
-export default { output: 'export', devIndicators: false, experimental: { cpus: 1, workerThreads: true } };
+export default { devIndicators: false, experimental: { cpus: 1, workerThreads: true } };
 
