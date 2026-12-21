@@ -1,6 +1,8 @@
 import '../portfolio.css';
-import Script from 'next/script';
+import {Suspense} from 'react';
+import PublicAnalytics from '../components/analytics/PublicAnalytics';
 import BackToTop from '../components/BackToTop';
+import TrafficTracker from '../components/analytics/TrafficTracker';
 
 export const metadata = {
   metadataBase: new URL('https://www.dinilhansara.me'),
@@ -27,15 +29,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return <html lang="en"><body>{children}
     <BackToTop/>
-    <Script
-      id="google-tag-manager"
-      strategy="afterInteractive"
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-KZZ8VFPC"
-    />
-    <Script id="google-analytics-data-layer" strategy="afterInteractive">
-      {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
-    </Script>
+    <Suspense fallback={null}><TrafficTracker/></Suspense>
+    <PublicAnalytics/>
   </body></html>;
 }
